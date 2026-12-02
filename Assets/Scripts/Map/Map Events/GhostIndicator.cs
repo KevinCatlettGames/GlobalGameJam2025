@@ -9,7 +9,7 @@ public class GhostIndicator : MonoBehaviour
         splineAnimate = GetComponent<SplineAnimate>();
         splineAnimate.Container = splineContainer;
         splineAnimate.Play();
-        Invoke(nameof(StopMovement), splineAnimate.Duration * (1f - splineAnimate.StartOffset));
+        Invoke(nameof(StopMovement), splineAnimate.Duration);
     }
     private void StopMovement()
     {
