@@ -21,6 +21,7 @@ public class IceFloor : MonoBehaviour
     bool isActive = false;
     Vector3 start;
     Vector3 end;
+    Animator animator;
 
     private void Start()
     {
@@ -28,6 +29,7 @@ public class IceFloor : MonoBehaviour
         end = start;
         end.y -= sinkDistance;
         material = meshRenderer.material;
+        animator = GetComponent<Animator>();
     }
     public void Crack()
     {
@@ -40,6 +42,7 @@ public class IceFloor : MonoBehaviour
         }
         else
         {
+            animator.SetTrigger("Break");
             Sink();
         }
     }
