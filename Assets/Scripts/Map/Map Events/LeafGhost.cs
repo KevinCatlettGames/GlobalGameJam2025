@@ -8,6 +8,8 @@ public class LeafGhost : MonoBehaviour
     private SplineAnimate splineAnimate;
     private GhostExplode explode;
     [SerializeField] private float reflectTime = 20f;
+    [SerializeField] private GameObject ghostIndicatorPrefab;
+    private GhostIndicator ghostIndicator;
 
     private void Awake()
     {
@@ -20,6 +22,9 @@ public class LeafGhost : MonoBehaviour
         splineAnimate.Container = splineContainer;
         splineAnimate.Restart(true);
         explode.Rearm();
+        GameObject indicator = Instantiate(ghostIndicatorPrefab, transform.position, Quaternion.identity);
+        ghostIndicator = indicator.GetComponent<GhostIndicator>();
+        ghostIndicator.FollowPath(splineContainer);
         StartCoroutine(hauntPathCoroutine(splineAnimate.Duration));
     }
 
@@ -32,6 +37,10 @@ public class LeafGhost : MonoBehaviour
     public void ReflectGhost(Vector3 direction)
     {
         StopAllCoroutines();
+        if (ghostIndicator != null)
+        {
+            ghostIndicator.End();
+        }
         splineAnimate.Pause();
         transform.rotation = Quaternion.LookRotation(direction);
         StartCoroutine(reflectPathCoroutine());
@@ -52,6 +61,10 @@ public class LeafGhost : MonoBehaviour
     public void StopGhost()
     {
         StopAllCoroutines();
+        if (ghostIndicator != null)
+        {
+            ghostIndicator.End();
+        }
         gameObject.SetActive(false);
     }
 }
