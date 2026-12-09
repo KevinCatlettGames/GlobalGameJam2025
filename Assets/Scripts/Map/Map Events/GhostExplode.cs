@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 
 public class GhostExplode : MonoBehaviour
@@ -7,6 +8,7 @@ public class GhostExplode : MonoBehaviour
     [SerializeField] private float explosionRadius = 10f;
     [SerializeField] private float primaryTargetFactor = .5f;
     [SerializeField] private GameObject explosionEffect;
+    [SerializeField] private EventReference explosionEvent;
     private bool hasExploded = false;
     private LeafGhost leafGhost;
     private int ownerID = -1;
@@ -20,6 +22,7 @@ public class GhostExplode : MonoBehaviour
     {
         if (hasExploded) return;
         hasExploded = true;
+        RuntimeManager.PlayOneShotAttached(explosionEvent, gameObject);
 
         Collider[] explosionOverlaps = Physics.OverlapSphere(transform.position, explosionRadius, LayerMask.GetMask("Bubble", "Player"));
         Vector3 origin;

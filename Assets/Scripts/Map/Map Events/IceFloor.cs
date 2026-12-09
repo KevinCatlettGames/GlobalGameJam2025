@@ -1,3 +1,4 @@
+using FMODUnity;
 using NUnit.Framework;
 using System;
 using System.Collections;
@@ -10,10 +11,12 @@ public class IceFloor : MonoBehaviour
     [SerializeField] private float sinkDuration = 5;
     [SerializeField] private float sinkDistance = 5;
     [SerializeField] private float stayTime = 3;
-    // Animator
     [SerializeField] private MeshRenderer meshRenderer;
     [SerializeField] private Material crackedMaterial;
     [SerializeField] private static int maxSunkenFloors = 3;
+    [SerializeField] private EventReference crackEvent;
+    [SerializeField] private EventReference breakEvent;
+    [SerializeField] private EventReference emergeEvent;
     private static List<IceFloor> sunkenFloors = new List<IceFloor>();
     private Coroutine sinkCoroutine;
     private Material material;
@@ -39,10 +42,12 @@ public class IceFloor : MonoBehaviour
         {
             isCracked = true;
             meshRenderer.material = crackedMaterial;
+            RuntimeManager.PlayOneShotAttached(crackEvent, gameObject);
         }
         else
         {
             animator.SetTrigger("Break");
+            RuntimeManager.PlayOneShotAttached(breakEvent, gameObject);
             Sink();
         }
     }
@@ -75,6 +80,7 @@ public class IceFloor : MonoBehaviour
     {
         StopCoroutine(sinkCoroutine);
         sunkenFloors.Remove(this);
+        RuntimeManager.PlayOneShotAttached(emergeEvent, gameObject);
         StartCoroutine(RiseCoroutine());
     }
     private IEnumerator RiseCoroutine()
