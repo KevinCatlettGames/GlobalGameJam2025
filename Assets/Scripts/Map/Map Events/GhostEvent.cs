@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Splines;
+using Unity.Netcode; 
 
 public class GhostEvent : MapEvent
 {
@@ -20,6 +21,22 @@ public class GhostEvent : MapEvent
     }
 
     protected override void StopEvent()
+    {
+        CancelInvoke();
+        foreach (var ghost in leafGhosts)
+        {
+            ghost.StopGhost();
+        }
+        previousPath = -1;
+        previousPreviousPath = -1;
+        ghostIndex = 0;
+
+        if (TransportSwitcher.Instance && TransportSwitcher.Instance.isUsingRelay && IsServer)
+            StopEventClientRpc();
+    }
+
+    [ClientRpc]
+    void StopEventClientRpc()
     {
         CancelInvoke();
         foreach (var ghost in leafGhosts)
@@ -88,9 +105,20 @@ public class GhostEvent : MapEvent
         leafGhost.gameObject.SetActive(true);
         leafGhost.HauntPath(splines[hauntPath]);
 
+        if (TransportSwitcher.Instance && TransportSwitcher.Instance.isUsingRelay && IsServer)
+            SendGhostClientRpc(hauntPath, ghostIndex);
+
         ghostIndex++;
         if (ghostIndex >= leafGhosts.Length)
             ghostIndex = 0;
         leafGhost = leafGhosts[ghostIndex];
+    }
+
+    [ClientRpc]
+    private void SendGhostClientRpc(int hauntPath, int leafGhostIndex)
+    {
+        leafGhost = leafGhosts[leafGhostIndex];
+        leafGhost.gameObject.SetActive(true);
+        leafGhost.HauntPath(splines[hauntPath]);
     }
 }
