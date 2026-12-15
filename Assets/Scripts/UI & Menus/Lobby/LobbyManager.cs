@@ -938,6 +938,48 @@ public class LobbyManager : NetworkBehaviour
         mapSettings[3].MapRounds = (int)mapRoundsSliders[3].value;
     }
 
+    public void ToggleUsageOfIceBucketMap(bool toggle)
+    {
+        buttonOnClickEmitter.Play();
+        mapSettings[4].PlayMap = toggle;
+        mapEventToggles[4].interactable = toggle;
+        mapRoundsSliders[4].interactable = toggle;
+        HandleMapUsageToggleActiveState();
+    }
+
+    public void ToggleIceBucketMapEvent(bool toggle)
+    {
+        buttonOnClickEmitter.Play();
+        mapSettings[4].PlayWithMapEvent = toggle;
+    }
+
+    public void SetIceBucketMapRounds()
+    {
+        buttonOnClickEmitter.Play();
+        mapSettings[4].MapRounds = (int)mapRoundsSliders[4].value;
+    }
+
+    public void ToggleUsageOfLeafMap(bool toggle)
+    {
+        buttonOnClickEmitter.Play();
+        mapSettings[5].PlayMap = toggle;
+        mapEventToggles[5].interactable = toggle;
+        mapRoundsSliders[5].interactable = toggle;
+        HandleMapUsageToggleActiveState();
+    }
+
+    public void ToggleLeafMapEvent(bool toggle)
+    {
+        buttonOnClickEmitter.Play();
+        mapSettings[5].PlayWithMapEvent = toggle;
+    }
+
+    public void SetLeafMapRounds()
+    {
+        buttonOnClickEmitter.Play();
+        mapSettings[5].MapRounds = (int)mapRoundsSliders[5].value;
+    }
+
     private void HandleMapUsageToggleActiveState()
     {
         if (SteamIntegration.instance && !SteamIntegration.instance.IsFullVersion || isDemoLobby) return;
@@ -950,7 +992,7 @@ public class LobbyManager : NetworkBehaviour
                 disabledCount++;
         }
 
-        bool lockActive = disabledCount > 2;
+        bool lockActive = disabledCount > 4;
 
         foreach (Toggle toggle in mapUsageToggles)
         {

@@ -46,9 +46,10 @@ public class MatchSettingsSelection : MonoBehaviour
     public Toggle slasherToggle;
     public Toggle plateToggle;
     public Toggle potToggle;
+    public Toggle iceBoxToggle;
     public Slider bucketSlider;
     public Slider tunaSlider;
-
+    public Slider leafSlider;
     public GameObject roundsToWinOption;
     public StudioEventEmitter tabSwitchEmitter;
 
@@ -168,10 +169,10 @@ public class MatchSettingsSelection : MonoBehaviour
 
             case Tab.Maps:
                 generalNav.selectOnDown = plateToggle;
-                spellNav.selectOnDown = plateToggle;
-                mapsNav.selectOnDown = potToggle;
+                spellNav.selectOnDown = potToggle;
+                mapsNav.selectOnDown = iceBoxToggle;
                 resetNav.selectOnUp = bucketSlider;
-                saveNav.selectOnUp = tunaSlider;
+                saveNav.selectOnUp = leafSlider;
                 EventSystem.current.SetSelectedGameObject(mapsButton.gameObject);
                 break;
 
