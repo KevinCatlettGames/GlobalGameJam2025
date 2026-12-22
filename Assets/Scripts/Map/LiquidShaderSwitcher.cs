@@ -3,14 +3,15 @@ using UnityEngine.Rendering;
 
 public class LiquidShaderSwitcher : MonoBehaviour
 {
+    [SerializeField] int matIndex = 0;
     public void SwitchToOrtho()
     {
 #if UNITY_SWITCH || UNITY_STANDALONE_LINUX
         return;
 #endif
         MeshRenderer meshRenderer = GetComponent<MeshRenderer>();
-        Material m = meshRenderer?.material;
+        Material[] m = meshRenderer?.materials;
         if (m != null)
-            m.SetFloat("_isOrtho", 1);
+            m[matIndex].SetFloat("_isOrtho", 1);
     }
 }

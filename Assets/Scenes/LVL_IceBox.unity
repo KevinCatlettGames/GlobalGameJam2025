@@ -1629,6 +1629,41 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 180788454599801031, guid: ef310da78073cd04982db8f49e852300,
+        type: 3}
+      propertyPath: onCountdownComplete.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 180788454599801031, guid: ef310da78073cd04982db8f49e852300,
+        type: 3}
+      propertyPath: onCountdownComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 180788454599801031, guid: ef310da78073cd04982db8f49e852300,
+        type: 3}
+      propertyPath: onCountdownComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7152520435744372805}
+    - target: {fileID: 180788454599801031, guid: ef310da78073cd04982db8f49e852300,
+        type: 3}
+      propertyPath: onCountdownComplete.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 180788454599801031, guid: ef310da78073cd04982db8f49e852300,
+        type: 3}
+      propertyPath: onCountdownComplete.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SwitchToOrtho
+      objectReference: {fileID: 0}
+    - target: {fileID: 180788454599801031, guid: ef310da78073cd04982db8f49e852300,
+        type: 3}
+      propertyPath: onCountdownComplete.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LiquidShaderSwitcher, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 180788454599801031, guid: ef310da78073cd04982db8f49e852300,
+        type: 3}
+      propertyPath: onCountdownComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 534750163479744592, guid: ef310da78073cd04982db8f49e852300,
         type: 3}
       propertyPath: m_FillAmount
@@ -2970,6 +3005,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0d550afeacb2974d91bcccc914fa7b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  matIndex: 0
 --- !u!114 &1560893883 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5617787438999909013, guid: 1997eb866e36c7341ae7039e98dd7d1a,
@@ -4188,6 +4224,7 @@ GameObject:
   - component: {fileID: 71915517612463425}
   - component: {fileID: 6646400851240300256}
   - component: {fileID: 7152520435744372804}
+  - component: {fileID: 7152520435744372805}
   m_Layer: 0
   m_Name: Cube.059
   m_TagString: Untagged
@@ -4384,6 +4421,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7152520435744372805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5164492610207604218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d550afeacb2974d91bcccc914fa7b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  matIndex: 1
 --- !u!1 &8700725330548416068
 GameObject:
   m_ObjectHideFlags: 0
